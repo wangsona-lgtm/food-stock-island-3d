@@ -14,6 +14,8 @@ export function createWorld(scene, env, renderer, { onLoaded } = {}) {
   const islandCenters = new Map();
   const adjacency = new Map();
   const rotatingProps = [];
+  const ferrisWheels = [];
+  const ferrisPods = [];
   const viaductCars = [];
 
   ISLANDS.forEach((isl) => {
@@ -438,6 +440,172 @@ export function createWorld(scene, env, renderer, { onLoaded } = {}) {
         break;
       }
 
+      case 'travel_station': {
+        // 雄獅旅遊：觀光旅運總部 ＋ 鳴日號黑橘雙色觀光列車 ＋ 旋轉地球儀
+        const station = new THREE.Mesh(new RoundedBoxGeometry(1.24, 0.88, 0.72, 2, 0.05), cream);
+        station.position.set(0, 0.66, -0.22);
+        addWindowBands(grp, 1.24, 0.72, 0.56, 2, 0.24, 0, -0.22, false);
+        const roof = new THREE.Mesh(new RoundedBoxGeometry(1.30, 0.12, 0.78, 1, 0.02), accent);
+        roof.position.set(0, 1.14, -0.22);
+        // 鳴日號觀光列車車廂 (黑橘配色)
+        const trainBody = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.28, 0.30, 1, 0.04), dark);
+        trainBody.position.set(0, 0.38, 0.52);
+        const trainStripe = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.08, 0.31), stdMat('#f97316'));
+        trainStripe.position.set(0, 0.34, 0.52);
+        const trainWin = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.09, 0.315), matWinWarm);
+        trainWin.position.set(0, 0.44, 0.52);
+        // 屋頂旋轉地球儀
+        const globe = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 1), stdMat('#38bdf8', { roughness: 0.35 }));
+        globe.position.set(0, 1.48, -0.22);
+        globe.userData.noShadow = true;
+        rotatingProps.push({ obj: globe, axis: 'y', speed: 0.9 });
+        grp.add(station, roof, trainBody, trainStripe, trainWin, globe);
+        break;
+      }
+
+      case 'luxury_hotel': {
+        // 晶華國際酒店：典雅雙塔五星飯店 ＋ 頂樓藍色無邊際泳池 ＋ 暖光大廳
+        const lobby = new THREE.Mesh(new RoundedBoxGeometry(1.48, 0.52, 1.08, 2, 0.05), cream);
+        lobby.position.set(0, 0.48, 0);
+        const towerA = new THREE.Mesh(new RoundedBoxGeometry(0.68, 1.65, 0.72, 2, 0.04), white);
+        towerA.position.set(-0.34, 1.32, -0.10);
+        const towerB = new THREE.Mesh(new RoundedBoxGeometry(0.58, 1.28, 0.68, 2, 0.04), cream);
+        towerB.position.set(0.38, 1.14, 0.04);
+        addWindowBands(grp, 0.68, 0.72, 0.88, 4, 0.28, -0.34, -0.10, false);
+        addWindowBands(grp, 0.58, 0.68, 0.88, 3, 0.26, 0.38, 0.04, false);
+        const crown = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.12, 0.76, 1, 0.02), accent);
+        crown.position.set(-0.34, 2.18, -0.10);
+        // 頂樓無邊際泳池
+        const pool = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.52), matWinCool);
+        pool.position.set(0.38, 1.80, 0.04);
+        grp.add(lobby, towerA, towerB, crown, pool);
+        break;
+      }
+
+      case 'resort_villa': {
+        // 雲品／寒舍飯店群：湖景溫泉度假別墅 ＋ 原木涼亭 ＋ 暖光溫泉水池
+        const villa = new THREE.Mesh(new RoundedBoxGeometry(1.26, 0.88, 0.76, 2, 0.05), cream);
+        villa.position.set(-0.08, 0.66, -0.22);
+        addWindowBands(grp, 1.26, 0.76, 0.56, 2, 0.24, -0.08, -0.22, false);
+        const vRoof = new THREE.Mesh(new THREE.ConeGeometry(0.92, 0.44, 4), accent);
+        vRoof.rotation.y = Math.PI / 4;
+        vRoof.position.set(-0.08, 1.32, -0.22);
+        // 戶外發光溫泉水池與原木涼亭
+        const poolRim = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.52, 0.14, 14), stoneMat);
+        poolRim.position.set(0.18, 0.28, 0.54);
+        const poolWater = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.15, 14), matWinCool);
+        poolWater.position.set(0.18, 0.29, 0.54);
+        const gazeboRoof = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.24, 6), woodMat);
+        gazeboRoof.position.set(-0.62, 0.76, 0.48);
+        const gazeboPole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.46, 6), woodMat);
+        gazeboPole.position.set(-0.62, 0.45, 0.48);
+        grp.add(villa, vRoof, poolRim, poolWater, gazeboRoof, gazeboPole);
+        break;
+      }
+
+      case 'airport_tower': {
+        // 航空雙雄與台灣虎航：航站管制塔台 ＋ 迷你跑道 ＋ 精緻低多邊形客機
+        const runway = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.04, 0.48), dark);
+        runway.position.set(0, 0.24, 0.42);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.045, 0.05), white);
+        stripe.position.set(0, 0.245, 0.42);
+        // 航站塔台
+        const terminal = new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.56, 0.62, 2, 0.04), white);
+        terminal.position.set(-0.34, 0.50, -0.34);
+        const towerStem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.20, 1.32, 10), white);
+        towerStem.position.set(0.54, 0.88, -0.36);
+        const towerCab = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.22, 0.34, 10), matWinCool);
+        towerCab.position.set(0.54, 1.66, -0.36);
+        const towerRoof = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.08, 10), accent);
+        towerRoof.position.set(0.54, 1.86, -0.36);
+        // 可愛低多邊形客機
+        const plane = new THREE.Group();
+        plane.position.set(-0.08, 0.44, 0.42);
+        const fuselage = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.68, 6, 12), white);
+        fuselage.rotation.z = Math.PI / 2;
+        const wings = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 0.92), accent);
+        wings.position.set(0.02, -0.02, 0);
+        const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.04), stdMat('#16a34a'));
+        tailFin.position.set(-0.36, 0.12, 0);
+        plane.add(fuselage, wings, tailFin);
+        grp.add(runway, stripe, terminal, towerStem, towerCab, towerRoof, plane);
+        break;
+      }
+
+      case 'cruise_pier': {
+        // 山富／五福／鳳凰旅行社：豪華多層郵輪靠泊碼頭 ＋ 旅運鐘樓
+        const pier = new THREE.Mesh(new RoundedBoxGeometry(1.48, 0.16, 0.54, 1, 0.02), woodMat);
+        pier.position.set(0, 0.28, -0.42);
+        const clockTower = new THREE.Mesh(new RoundedBoxGeometry(0.46, 1.28, 0.46, 2, 0.04), cream);
+        clockTower.position.set(-0.48, 0.94, -0.44);
+        const clockTop = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.36, 4), accent);
+        clockTop.rotation.y = Math.PI / 4;
+        clockTop.position.set(-0.48, 1.76, -0.44);
+        const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.04, 12), matWinWarm);
+        clockFace.rotation.x = Math.PI / 2;
+        clockFace.position.set(-0.48, 1.32, -0.20);
+        // 豪華白色多層國際郵輪
+        const hull = new THREE.Mesh(new RoundedBoxGeometry(1.46, 0.28, 0.48, 2, 0.08), white);
+        hull.position.set(0.10, 0.42, 0.36);
+        const stripeBlue = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.07, 0.50), stdMat('#0284c7'));
+        stripeBlue.position.set(0.10, 0.35, 0.36);
+        const deck1 = new THREE.Mesh(new RoundedBoxGeometry(1.08, 0.24, 0.38, 1, 0.04), white);
+        deck1.position.set(0.04, 0.66, 0.36);
+        const deck2 = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.18, 0.30, 1, 0.03), matWinWarm);
+        deck2.position.set(-0.04, 0.86, 0.36);
+        const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.28, 10), stdMat('#f59e0b'));
+        funnel.position.set(-0.14, 1.06, 0.36);
+        grp.add(pier, clockTower, clockTop, clockFace, hull, stripeBlue, deck1, deck2, funnel);
+        break;
+      }
+
+      case 'ferris_park': {
+        // 主題樂園與觀光伴手禮：會旋轉的 3D 彩色摩天輪 (FerrisWheel + Counter-Rotating Pods) ＋ 童話尖頂城堡
+        const castle = new THREE.Mesh(new RoundedBoxGeometry(0.76, 0.72, 0.68, 2, 0.04), cream);
+        castle.position.set(-0.56, 0.58, 0.18);
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.56, 8), accent);
+        spire.position.set(-0.56, 1.22, 0.18);
+        addWindowBands(grp, 0.76, 0.68, 0.56, 1, 0.2, -0.56, 0.18, false);
+
+        // 摩天輪支架
+        const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.25, 6), white);
+        legL.position.set(0.36, 0.80, -0.26);
+        legL.rotation.z = -0.18;
+        const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.25, 6), white);
+        legR.position.set(0.58, 0.80, -0.26);
+        legR.rotation.z = 0.18;
+
+        // 旋轉摩天輪本體 (noShadow = true 避免靜態陰影殘影)
+        const wheel = new THREE.Group();
+        wheel.name = 'FerrisWheel';
+        wheel.position.set(0.47, 1.38, -0.14);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.038, 8, 28), white);
+        rim.userData.noShadow = true;
+        wheel.add(rim);
+
+        const podColors = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#f97316', '#14b8a6'];
+        for (let k = 0; k < 8; k++) {
+          const ang = (k * Math.PI * 2) / 8;
+          const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.024, 1.50, 0.02), metalMat);
+          spoke.rotation.z = ang;
+          spoke.userData.noShadow = true;
+          wheel.add(spoke);
+
+          const pod = new THREE.Group();
+          pod.name = `FerrisPod_${k}`;
+          pod.position.set(Math.cos(ang) * 0.76, Math.sin(ang) * 0.76, 0);
+          const cab = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.18, 0.18, 1, 0.04), stdMat(podColors[k]));
+          cab.position.y = -0.06;
+          cab.userData.noShadow = true;
+          pod.add(cab);
+          wheel.add(pod);
+          ferrisPods.push(pod);
+        }
+        ferrisWheels.push(wheel);
+        grp.add(castle, spire, legL, legR, wheel);
+        break;
+      }
+
       default: {
         // Retail & Dining Plaza (PX Mart / Wowprime / Rooftop Dining)
         const plaza = new THREE.Mesh(new RoundedBoxGeometry(1.36, 1.02, 0.98, 2, 0.05), cream);
@@ -521,14 +689,14 @@ export function createWorld(scene, env, renderer, { onLoaded } = {}) {
     scene.add(bridge);
   });
 
-  // Elevated Cold-Chain Food Logistics Viaduct north of all islands (r = -1 edge is z = -5.53)
+  // Elevated Cold-Chain Food & Tourism Viaduct north of all 24 islands
   const viaductCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-13.5, -0.25, -6.5),
-    new THREE.Vector3(-10.2, 1.85, -7.6),
-    new THREE.Vector3(-4.0, 2.25, -7.85),
-    new THREE.Vector3(2.0, 2.25, -7.85),
-    new THREE.Vector3(8.5, 1.95, -7.5),
-    new THREE.Vector3(13.5, -0.25, -6.2)
+    new THREE.Vector3(-9.5, 1.85, -7.7),
+    new THREE.Vector3(-2.5, 2.25, -7.95),
+    new THREE.Vector3(5.0, 2.25, -7.95),
+    new THREE.Vector3(12.2, 1.95, -7.5),
+    new THREE.Vector3(16.8, -0.25, -6.2)
   ]);
 
   const viaductSamples = 72;
@@ -643,6 +811,12 @@ export function createWorld(scene, env, renderer, { onLoaded } = {}) {
   const _look = new THREE.Vector3();
 
   function update(dt) {
+    for (const wheel of ferrisWheels) {
+      wheel.rotation.z += dt * 0.36;
+      for (const pod of ferrisPods) {
+        pod.rotation.z = -wheel.rotation.z;
+      }
+    }
     for (const rp of rotatingProps) {
       rp.obj.rotation[rp.axis] += dt * rp.speed;
     }

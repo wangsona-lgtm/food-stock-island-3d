@@ -198,7 +198,7 @@ export function createEnvironment(scene, renderer) {
     contB.position.set(0, 0.14, 0.28);
     ship.add(hull, bridge, contA, contB);
 
-    const radius = 16.5 + i * 1.6;
+    const radius = 20.5 + i * 1.6;
     const phase = i * 1.55;
     ship.position.set(Math.cos(phase) * radius, -0.10, Math.sin(phase) * radius);
     scene.add(ship);

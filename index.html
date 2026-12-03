@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOOD STOCK ISLANDS. 台灣食品股上下游 3D 六角浮島產業鏈地圖</title>
+  <title>FOOD &amp; TRAVEL ISLANDS. 台灣食品股上下游 × 觀光旅遊 3D 六角浮島地圖</title>
   <link rel="stylesheet" href="./ui.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
   <script type="importmap">
@@ -32,10 +32,10 @@
       <!-- Top-left Brand Banner & Floating Pill Toolbar -->
       <header class="hud-top-left">
         <div class="brand-card">
-          <div class="brand-wordmark">FOOD<br />ISLANDS.</div>
+          <div class="brand-wordmark">FOOD &amp;<br />TRAVEL.</div>
           <div class="brand-meta">
-            <div class="brand-title">台灣食品股上下游 3D 浮島</div>
-            <div class="brand-sub">TAIWAN FOOD SUPPLY CHAIN 3D</div>
+            <div class="brand-title">台灣食品股 × 觀光旅遊 3D 浮島</div>
+            <div class="brand-sub">FOOD SUPPLY CHAIN &amp; TOURISM 3D</div>
           </div>
         </div>
 
@@ -91,15 +91,17 @@
         </button>
       </div>
 
-      <!-- Bottom-center West-to-East Upstream -> Downstream Legend -->
-      <div class="tier-legend" aria-label="上下游空間方向圖例">
-        <span class="legend-item"><span class="legend-dot" style="background:#d99a2b"></span>西岸・上游原料 (黃小玉)</span>
+      <!-- Bottom-center West-to-East Upstream -> Downstream -> Tourism Legend -->
+      <div class="tier-legend" aria-label="上下游與觀光空間方向圖例">
+        <span class="legend-item"><span class="legend-dot" style="background:#d99a2b"></span>上游原料</span>
         <span class="legend-arrow">➔</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#db6a41"></span>中央・中游加工／包材</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#db6a41"></span>中游加工</span>
         <span class="legend-arrow">➔</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#4c945c"></span>東岸・下游品牌／保健</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#4c945c"></span>下游品牌</span>
         <span class="legend-arrow">➔</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#2d8f8b"></span>最東・零售通路／餐飲</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2d8f8b"></span>零售通路</span>
+        <span class="legend-arrow">➔</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span>觀光旅遊・航空飯店</span>
       </div>
 
       <!-- Left Floating Detail Drawer -->
@@ -145,11 +147,11 @@
     <!-- Right Food Stock Index Sidebar -->
     <aside class="sidebar" aria-label="台灣食品股上下游產業鏈索引">
       <div class="sidebar-top">
-        <div class="sidebar-eyebrow">TAIWAN FOOD STOCK INDEX</div>
-        <h1 class="sidebar-heading">把台灣餐桌，連起來。</h1>
+        <div class="sidebar-eyebrow">FOOD × TOURISM ISLAND INDEX</div>
+        <h1 class="sidebar-heading">把台灣吃喝玩樂，連起來。</h1>
         <p class="sidebar-desc">
-          18 座食品股上下游浮島 / 15 條供應鏈動脈<br />
-          由西往東看懂「黃小玉 ➔ 加工 ➔ 品牌 ➔ 7-11 通路」。
+          24 座食品 × 觀光旅遊浮島 / 21 條產業鏈動脈<br />
+          西岸黃小玉 ➔ 加工品牌 ➔ 7-11 通路 ➔ 航空飯店與旅行社。
         </p>
 
         <div class="search-wrap">
@@ -157,25 +159,26 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="搜尋股號 (如 1216 / 1232 / 9939) 或產品…"
+            placeholder="搜尋股號 (如 1216 / 2731 / 2707 / 2618)…"
             autocomplete="off"
           />
         </div>
 
-        <div class="cat-filter-row" role="group" aria-label="上中下游分類篩選">
+        <div class="cat-filter-row" role="group" aria-label="上中下游與觀光分類篩選">
           <button type="button" class="cat-pill active" data-cat="all">全部</button>
           <button type="button" class="cat-pill" data-cat="上游原料">上游原料</button>
           <button type="button" class="cat-pill" data-cat="中游加工">中游加工</button>
           <button type="button" class="cat-pill" data-cat="下游品牌">下游品牌</button>
           <button type="button" class="cat-pill" data-cat="零售通路">零售通路</button>
+          <button type="button" class="cat-pill" data-cat="觀光旅遊">觀光旅遊</button>
         </div>
 
         <div class="tab-bar" role="tablist">
           <button class="tab-btn active" data-tab="islands" role="tab" aria-selected="true">
-            食品股浮島 <span class="tab-count" id="count-islands">18</span>
+            浮島總覽 <span class="tab-count" id="count-islands">24</span>
           </button>
           <button class="tab-btn" data-tab="flows" role="tab" aria-selected="false">
-            供應鏈動線 <span class="tab-count" id="count-flows">15</span>
+            產業鏈動線 <span class="tab-count" id="count-flows">21</span>
           </button>
         </div>
       </div>

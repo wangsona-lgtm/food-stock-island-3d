@@ -36,16 +36,16 @@ labelsEl.appendChild(labelRenderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.2, 320);
 const OVERVIEW_DIR = new THREE.Vector3(0.02, 0.68, 0.74).normalize();
-const OVERVIEW_TARGET = new THREE.Vector3(0.5, 0.2, 1.6);
+const OVERVIEW_TARGET = new THREE.Vector3(2.2, 0.2, 2.2);
 
 function getOverviewPos() {
-  const dist = Math.min(64, Math.max(28, 36.0 / Math.max(0.55, camera.aspect)));
+  const dist = Math.min(72, Math.max(34, 43.0 / Math.max(0.55, camera.aspect)));
   return OVERVIEW_TARGET.clone().addScaledVector(OVERVIEW_DIR, dist);
 }
 
 const AERIAL_CAM = {
-  pos: new THREE.Vector3(0.5, 34.0, 4.2),
-  target: new THREE.Vector3(0.5, 0.1, 1.4)
+  pos: new THREE.Vector3(2.2, 40.0, 5.2),
+  target: new THREE.Vector3(2.2, 0.1, 2.2)
 };
 
 const controls = new OrbitControls(camera, canvasEl);
